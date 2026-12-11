@@ -1,0 +1,134 @@
+{
+  "id": "2_order_tracking",
+  "customer": "C002",
+  "thread": "2_order_tracking-052ae5",
+  "version": "2.0",
+  "turns": [
+    {
+      "question": "Where is my order KO-10515?",
+      "image_attached": false,
+      "seconds": 56.35,
+      "answer": "I'm not fully sure about the details, so I don't want to guess. Would you like me to connect you with a Customer Care specialist?",
+      "intent": "order_status",
+      "order_id": "KO-10515",
+      "tool_path": "llm_plus_code",
+      "escalated": false,
+      "ticket": null,
+      "vision": null,
+      "blocked": null,
+      "tools": [
+        {
+          "tool": "get_order_details",
+          "args": {
+            "order_id": "KO-10515"
+          }
+        },
+        {
+          "tool": "track_shipment",
+          "args": {
+            "order_id": "KO-10515"
+          }
+        }
+      ],
+      "retrieved": [],
+      "docs_used": [],
+      "verdict": {
+        "ok": false,
+        "problems": [
+          "citations to documents not retrieved: 2?"
+        ],
+        "cited": []
+      },
+      "trace": [
+        {
+          "node": "guard_in",
+          "ms": 0,
+          "decision": "allowed",
+          "reason": null
+        },
+        {
+          "node": "classify",
+          "ms": 0,
+          "model": "llama3.2:1b",
+          "source": "rule",
+          "intent": "order_status",
+          "order_id": "KO-10515"
+        },
+        {
+          "node": "tools",
+          "ms": 27466,
+          "model": "qwen2.5:3b",
+          "path": "llm_plus_code",
+          "stop_reason": "answered",
+          "refund_planned": false,
+          "calls": [
+            {
+              "tool": "get_order_details",
+              "by": "llm",
+              "args": {
+                "order_id": "KO-10515"
+              },
+              "error": null
+            },
+            {
+              "tool": "track_shipment",
+              "by": "code",
+              "args": {
+                "order_id": "KO-10515"
+              },
+              "error": null
+            }
+          ]
+        },
+        {
+          "node": "generate",
+          "ms": 14012,
+          "model": "qwen2.5:3b",
+          "docs_in_context": 0,
+          "tool_results_in_context": 2,
+          "chars": 184,
+          "retry": false,
+          "raw_citations": [
+            "2"
+          ]
+        },
+        {
+          "node": "verify",
+          "ms": 0,
+          "ok": false,
+          "problems": [
+            "citations to documents not retrieved: 2?"
+          ],
+          "cited": []
+        },
+        {
+          "node": "generate",
+          "ms": 14854,
+          "model": "qwen2.5:3b",
+          "docs_in_context": 0,
+          "tool_results_in_context": 2,
+          "chars": 171,
+          "retry": true,
+          "raw_citations": [
+            "2"
+          ]
+        },
+        {
+          "node": "verify",
+          "ms": 0,
+          "ok": false,
+          "problems": [
+            "citations to documents not retrieved: 2?"
+          ],
+          "cited": []
+        },
+        {
+          "node": "finalize",
+          "ms": 0,
+          "verified": false,
+          "escalated": false
+        }
+      ]
+    }
+  ]
+}

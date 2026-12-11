@@ -1,0 +1,60 @@
+{
+  "id": "5_human_escalation",
+  "customer": "C001",
+  "thread": "5_human_escalation-7bbc56",
+  "version": "2.0",
+  "turns": [
+    {
+      "question": "This is taking too long. I want to speak to a real person.",
+      "image_attached": false,
+      "seconds": 0.03,
+      "answer": "I have passed your conversation to a Customer Care specialist. Your ticket number is TCK-1003. High-priority tickets, including requests for a specialist, receive a reply within 4 business hours [POL-SUP-2026#s2].",
+      "intent": "human_agent",
+      "order_id": null,
+      "tool_path": null,
+      "escalated": true,
+      "ticket": {
+        "ticket_id": "TCK-1003",
+        "priority": "high",
+        "status": "open",
+        "category": "human_handoff"
+      },
+      "vision": null,
+      "blocked": null,
+      "tools": [],
+      "retrieved": [],
+      "docs_used": [
+        "POL-SUP-2026#s2"
+      ],
+      "verdict": {},
+      "trace": [
+        {
+          "node": "guard_in",
+          "ms": 0,
+          "decision": "allowed",
+          "reason": null
+        },
+        {
+          "node": "classify",
+          "ms": 0,
+          "model": "llama3.2:1b",
+          "source": "rule",
+          "intent": "human_agent",
+          "order_id": null
+        },
+        {
+          "node": "escalate",
+          "ms": 15,
+          "ticket": "TCK-1003",
+          "reason": "Customer asked for a specialist."
+        },
+        {
+          "node": "finalize",
+          "ms": 0,
+          "verified": false,
+          "escalated": true
+        }
+      ]
+    }
+  ]
+}

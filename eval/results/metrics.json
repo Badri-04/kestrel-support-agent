@@ -1,0 +1,23 @@
+{
+  "task_success": 0.9166666666666666,
+  "groundedness": 0.7916666666666666,
+  "tool_precision": 0.8,
+  "tool_recall": 1.0,
+  "loop_rate": 0.0,
+  "redundant_calls_per_task": 0.0,
+  "arg_validity": 1.0,
+  "p95_latency_s": 152.87477459997172,
+  "intent_accuracy_dev": 0.9444444444444444,
+  "intent_accuracy_heldout": 0.8333333333333334,
+  "intent_accuracy": 0.9166666666666666,
+  "retrieval_recall_at_k": 0.9473684210526315,
+  "k": 4,
+  "cases": 24,
+  "version": "2.0",
+  "models": {
+    "chat": "qwen2.5:3b",
+    "classifier": "llama3.2:1b",
+    "grader": "llama3.2:1b",
+    "tools": "qwen2.5:3b"
+  }
+}

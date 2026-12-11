@@ -1,0 +1,157 @@
+{
+  "id": "1_return_policy",
+  "customer": "C001",
+  "thread": "1_return_policy-828ba1",
+  "version": "2.0",
+  "turns": [
+    {
+      "question": "How long do I have to return a rain jacket, and is there a fee?",
+      "image_attached": false,
+      "seconds": 56.14,
+      "answer": "You have 30 days from the delivery date to return the rain jacket. There is no return label fee if the item arrived damaged, defective, or not as ordered. If you need a prepaid return label, you can start a return in your account or ask our support assistant. [POL-RET-2026#s3] [POL-RET-2026#s1] [POL-DMG-2026#s2]",
+      "intent": "policy_question",
+      "order_id": null,
+      "tool_path": null,
+      "escalated": false,
+      "ticket": null,
+      "vision": null,
+      "blocked": null,
+      "tools": [],
+      "retrieved": [
+        {
+          "id": "POL-RET-2026#s3",
+          "rerank": -1.232,
+          "relevant": true,
+          "grade_reason": "return duration"
+        },
+        {
+          "id": "POL-RET-2026#s1",
+          "rerank": -1.557,
+          "relevant": true,
+          "grade_reason": "return duration"
+        },
+        {
+          "id": "POL-RET-2026#s2",
+          "rerank": -3.408,
+          "relevant": false,
+          "grade_reason": "return duration and fees"
+        },
+        {
+          "id": "POL-DMG-2026#s2",
+          "rerank": -3.707,
+          "relevant": true,
+          "grade_reason": "return duration"
+        }
+      ],
+      "docs_used": [
+        "POL-RET-2026#s3",
+        "POL-RET-2026#s1",
+        "POL-DMG-2026#s2"
+      ],
+      "verdict": {
+        "ok": true,
+        "problems": [],
+        "cited": [
+          "POL-DMG-2026#s2",
+          "POL-RET-2026#s1",
+          "POL-RET-2026#s3"
+        ]
+      },
+      "trace": [
+        {
+          "node": "guard_in",
+          "ms": 0,
+          "decision": "allowed",
+          "reason": null
+        },
+        {
+          "node": "classify",
+          "ms": 4434,
+          "model": "llama3.2:1b",
+          "source": "llm",
+          "intent": "policy_question",
+          "order_id": null,
+          "sentiment": "calm"
+        },
+        {
+          "node": "rewrite",
+          "ms": 4271,
+          "model": "qwen2.5:3b",
+          "query": "policy on rain jacket returns including return duration and any fees",
+          "attempt": 0
+        },
+        {
+          "node": "retrieve",
+          "ms": 19785,
+          "query": "policy on rain jacket returns including return duration and any fees",
+          "reranker": "cross-encoder/ms-marco-MiniLM-L6-v2",
+          "degraded": [],
+          "hits": [
+            {
+              "id": "POL-RET-2026#s3",
+              "rerank": -1.232
+            },
+            {
+              "id": "POL-RET-2026#s1",
+              "rerank": -1.557
+            },
+            {
+              "id": "POL-RET-2026#s2",
+              "rerank": -3.408
+            },
+            {
+              "id": "POL-DMG-2026#s2",
+              "rerank": -3.707
+            }
+          ]
+        },
+        {
+          "node": "grade",
+          "ms": 10515,
+          "model": "llama3.2:1b",
+          "kept": [
+            "POL-RET-2026#s3",
+            "POL-RET-2026#s1",
+            "POL-DMG-2026#s2"
+          ],
+          "rejected": [
+            "POL-RET-2026#s2"
+          ],
+          "injection_flagged": [],
+          "grader_errors": 0
+        },
+        {
+          "node": "generate",
+          "ms": 17108,
+          "model": "qwen2.5:3b",
+          "docs_in_context": 3,
+          "tool_results_in_context": 0,
+          "chars": 313,
+          "retry": false,
+          "raw_citations": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "node": "verify",
+          "ms": 1,
+          "ok": true,
+          "problems": [],
+          "cited": [
+            "POL-DMG-2026#s2",
+            "POL-RET-2026#s1",
+            "POL-RET-2026#s3"
+          ]
+        },
+        {
+          "node": "finalize",
+          "ms": 0,
+          "verified": true,
+          "escalated": false
+        }
+      ]
+    }
+  ]
+}
