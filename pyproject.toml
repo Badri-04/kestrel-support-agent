@@ -26,3 +26,8 @@ dependencies = [
     "sentence-transformers>=6.3.0",
     "streamlit>=1.68.0",
 ]
+
+[tool.pytest.ini_options]
+markers = [
+    "ollama: end-to-end tests that need a running Ollama server with the default models pulled",
+]
