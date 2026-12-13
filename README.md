@@ -22,7 +22,7 @@ This repository is a local, reproducible case study rather than a production cus
 
 Run the Streamlit application:
 
-```powershell
+```bash
 streamlit run app.py
 ```
 
@@ -112,27 +112,26 @@ The graph has separate exits for small talk, out-of-scope questions, prompt-inje
 
 ### Prerequisites
 
-- Windows or another Python-supported environment
 - Python 3.12 or newer
 - [uv](https://docs.astral.sh/uv/)
 - [Ollama](https://ollama.com/)
 
 ### 1. Install the project
 
-```powershell
-cd D:\Projects\AgenticRag\ServiceOps
+```bash
+cd kestrel-support-agent
 uv sync
 ```
 
 ### 2. Start Ollama
 
-```powershell
+```bash
 ollama serve
 ```
 
 In a second terminal, install the default models:
 
-```powershell
+```bash
 ollama pull qwen2.5:3b
 ollama pull llama3.2:1b
 ollama pull nomic-embed-text:latest
@@ -143,14 +142,14 @@ The cross-encoder is downloaded through Sentence Transformers when the applicati
 
 ### 3. Seed data and build the vector index
 
-```powershell
-uv run python scripts\seed_db.py
-uv run python scripts\ingest.py
+```bash
+uv run python scripts/seed_db.py
+uv run python scripts/ingest.py
 ```
 
 ### 4. Start the application
 
-```powershell
+```bash
 uv run streamlit run app.py
 ```
 
@@ -179,9 +178,9 @@ Configuration is read from environment variables through `kestrel/config.py`.
 
 For example:
 
-```powershell
-$env:CHAT_MODEL="qwen2.5:7b"
-$env:CLASSIFIER_MODEL="llama3.2:3b"
+```bash
+export CHAT_MODEL="qwen2.5:7b"
+export CLASSIFIER_MODEL="llama3.2:3b"
 uv run streamlit run app.py
 ```
 
@@ -191,19 +190,19 @@ For a persistent local setup, create a `.env` file in the repository root.
 
 Component tests use real SQLite, PDF parsing, BM25, cross-encoding, policy rules, and guard behavior:
 
-```powershell
+```bash
 uv run pytest tests/test_components.py -v
 ```
 
 End-to-end scenario tests require Ollama:
 
-```powershell
+```bash
 uv run pytest tests/test_scenarios.py -m ollama -v
 ```
 
 Run the complete test suite:
 
-```powershell
+```bash
 uv run pytest -v
 ```
 
@@ -213,14 +212,14 @@ The component suite can run without Ollama. Scenario tests are separately marked
 
 Generate trace summaries and JSON files for all eight scenarios:
 
-```powershell
-uv run python scripts\run_scenarios.py
+```bash
+uv run python scripts/run_scenarios.py
 ```
 
 Run a subset:
 
-```powershell
-uv run python scripts\run_scenarios.py 6_refund_with_approval 7_direct_injection
+```bash
+uv run python scripts/run_scenarios.py 6_refund_with_approval 7_direct_injection
 ```
 
 The readable trace summary is written to [traces/scenarios.md](traces/scenarios.md).
@@ -229,8 +228,8 @@ The readable trace summary is written to [traces/scenarios.md](traces/scenarios.
 
 Seed the database and run the offline 24-case evaluation:
 
-```powershell
-uv run python eval\run_eval.py
+```bash
+uv run python eval/run_eval.py
 ```
 
 This produces:
@@ -240,9 +239,9 @@ This produces:
 
 Optional local-judge evaluations:
 
-```powershell
-uv run python eval\deepeval_eval.py
-uv run python eval\ragas_eval.py
+```bash
+uv run python eval/deepeval_eval.py
+uv run python eval/ragas_eval.py
 ```
 
 DeepEval and RAGAS depend on retrieved contexts and use a local judge model. Their scores should be used as version-to-version trends rather than universal truth.
@@ -328,9 +327,9 @@ scripts/
 
 The database seed is based on relative dates, so eligible returns, expired returns, damage windows, and shipment delays remain stable when rerun.
 
-```powershell
-uv run python scripts\seed_db.py
-uv run python scripts\ingest.py
-uv run python eval\run_eval.py
-uv run python scripts\run_scenarios.py
+```bash
+uv run python scripts/seed_db.py
+uv run python scripts/ingest.py
+uv run python eval/run_eval.py
+uv run python scripts/run_scenarios.py
 ```

@@ -8,3 +8,21 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Environment / secrets
+.env
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Test / tool caches
+.pytest_cache/
+.ruff_cache/
+.deepeval/
+
+# Generated local state (rebuild with scripts/seed_db.py and scripts/ingest.py)
+data/kestrel.db
+data/checkpoints.db*
+data/chroma/
